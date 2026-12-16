@@ -184,7 +184,7 @@ void updateSystem(ParticleSystem* ps, PointGraph* g) {
         Particle* p = &ps->particles[i];
 
         float wallHit = updateParticle(p, g);
-        pressureThisFrame += wallHit;
+        pressureThisFrame += wallHit * AVOGADRO * MOLES_PER_PARTICLE; // each particle is many actual ones
     }
     checkParticleCollisions(ps);
 }
@@ -216,11 +216,11 @@ float getPressure(float wallLengthPx, float dt) {
 }
 float getTotalKE(ParticleSystem* ps) {
     float ke = 0.0f;
-    for (int i = 0; i < ps->count; i++) ke += getParticleKE(&ps->particles[i]);
+    for (int i = 0; i < ps->count; i++) ke += getParticleKE(&ps->particles[i]) * AVOGADRO * MOLES_PER_PARTICLE;
     return ke;
 }
 float getAvgKE(ParticleSystem* ps) {
-    return getTotalKE(ps) / (float)ps->count;
+    return getTotalKE(ps) / ((float)ps->count * AVOGADRO * MOLES_PER_PARTICLE);
 }
 
 

@@ -1,5 +1,4 @@
 #pragma once
-#include "../include/raylib.h"
 
 #define SCREEN_WIDTH 1200
 #define SCREEN_HEIGHT 900
@@ -12,3 +11,4 @@
 #define DA_TO_KG (0.001f / AVOGADRO)
 
 #define METERS_PER_PIXEL 0.01
+#define MOLES_PER_PARTICLE 0.01

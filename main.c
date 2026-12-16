@@ -10,7 +10,7 @@
 
 int main() {
 
-    InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Espy Orbital");
+    InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Ideal Gas Simulator");
     SetTargetFPS(60);
 
     // Font defFont = LoadFont("cmuntb.ttf");
@@ -30,9 +30,9 @@ int main() {
         p->mass = 39.95f; // argon!
         
         const float angle = randfRange(-PI, PI);
-        p->velocity = Vector2Scale((Vector2){ cosf(angle), sinf(angle) }, 200);
+        p->velocity = Vector2Scale((Vector2){ cosf(angle), sinf(angle) }, 1);
     }
-    setUpParticles(particleSystem, 39.95f, 1.0f); // 1.0 K
+    setUpParticles(particleSystem, 39.95f, 0.005f); // 1.0 K
 
     //for (int i = 0; i < testTriangle->pointCount; i++) printVec(testTriangle->points[i]);
 
@@ -60,9 +60,11 @@ int main() {
 
             DrawText(TextFormat("Current Pressure: %.03e Pa", currentPressure), 30, 30, 30, WHITE);
             DrawText(TextFormat("Total KE: %.03e J", getTotalKE(particleSystem)), 30, 70, 30, WHITE);
-            DrawText(TextFormat("Temperature: %.03e K", getTemperature(particleSystem)), 30, 110, 30, WHITE);
+            DrawText(TextFormat("Temperature: %.03f K", getTemperature(particleSystem)), 30, 110, 30, WHITE);
 
             //drawPartitionSet(particleSystem->partition);
+
+            drawLegend((Vector2){ 30, SCREEN_HEIGHT - 35 }, 500, 5);
 
         EndDrawing();
         frame++;

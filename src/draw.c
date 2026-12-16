@@ -2,6 +2,7 @@
 #include <stdio.h>
 
 #include "vecmath.h"
+#include "const.h"
 
 void drawPoints(PointGraph* g, float lineWidth, Color clr) {
 
@@ -54,5 +55,27 @@ void drawNormals(PointGraph* g, float length, float lineWidth, Color clr) {
                 lineWidth, clr
             );
         }
+    }
+}
+
+
+
+void drawLegend(Vector2 leftPos, float length, int divisions) {
+    Vector2 lastPos = leftPos;
+    for (int i = 0; i <= divisions; i++) {
+        float x = length * ((float)i / divisions);
+        Vector2 pos = Vector2Add(leftPos, (Vector2){ x, 0 });
+
+        // draw tick
+        Vector2 tick = { 0, 20 };
+        DrawLineEx(Vector2Add(pos, tick), Vector2Subtract(pos, tick), 5, WHITE);
+
+        // draw connection
+        DrawLineEx(pos, lastPos, 5, WHITE);
+
+        // draw text
+        DrawText(TextFormat("%01.01f", x * METERS_PER_PIXEL), pos.x - 10, pos.y - 45, 20, WHITE);
+
+        lastPos = pos;
     }
 }
