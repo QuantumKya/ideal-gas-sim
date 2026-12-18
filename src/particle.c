@@ -87,7 +87,7 @@ float getVelInMS(Particle* p) {
 }
 float getParticleKE(Particle* p) {
     const float massKg = p->mass * DA_TO_KG;
-    const float speedMS = getVelInMS(p);
+    const float speedMS = getVelInMS(p) / VELOCITY_SCALE;
 
     return 0.5f * massKg * speedMS * speedMS;
 }

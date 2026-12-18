@@ -10,5 +10,7 @@
 #define BOLTZMANN 1.380649E-23f
 #define DA_TO_KG (0.001f / AVOGADRO)
 
+// corrections
 #define METERS_PER_PIXEL 0.01
 #define MOLES_PER_PARTICLE 0.01
+#define VELOCITY_SCALE 1e-2

@@ -204,7 +204,7 @@ void setUpParticles(ParticleSystem* ps, float particleMass, float temperature) {
     for (int i = 0; i < ps->count; i++) {
         Particle* p = &ps->particles[i];
         p->mass = particleMass;
-        setVectorLength(&p->velocity, targetVelocity / METERS_PER_PIXEL);
+        setVectorLength(&p->velocity, (targetVelocity / METERS_PER_PIXEL) * VELOCITY_SCALE);
     }
 }
 

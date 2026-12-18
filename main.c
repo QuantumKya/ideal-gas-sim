@@ -1,4 +1,6 @@
-#include "include/raylib.h"
+#include "raylib.h"
+#define RAYGUI_IMPLEMENTATION
+#include "raygui.h"
 
 #include "src/const.h"
 #include "src/point_graph.h"
@@ -15,7 +17,7 @@ int main() {
 
     // Font defFont = LoadFont("cmuntb.ttf");
 
-    PointGraph* testTriangle = makeRegularPolygon(5,
+    PointGraph* testTriangle = makeRegularPolygon(4,
         (Vector2){ SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 },
         (Vector2){ 0, -400 } // 4 meters
     );
@@ -32,9 +34,10 @@ int main() {
         const float angle = randfRange(-PI, PI);
         p->velocity = Vector2Scale((Vector2){ cosf(angle), sinf(angle) }, 1);
     }
-    setUpParticles(particleSystem, 39.95f, 0.005f); // 1.0 K
+    setUpParticles(particleSystem, 39.95f, 273.15f); // standard temperature
 
     //for (int i = 0; i < testTriangle->pointCount; i++) printVec(testTriangle->points[i]);
+    float tempChange = 0.0f;
 
     int frame = 0;
     while (!WindowShouldClose()) {
@@ -42,8 +45,7 @@ int main() {
 
         updateSystem(particleSystem, testTriangle);
 
-        if (IsKeyDown(KEY_UP)) raiseTemperature(particleSystem, 20.0f * dt);
-        if (IsKeyDown(KEY_DOWN)) raiseTemperature(particleSystem, -20.0f * dt);
+        raiseTemperature(particleSystem, tempChange * dt);
 
         if (frame % PRESSURE_WAIT_TIME == 0) {
             currentPressure = getPressure(totalWallLength, dt);
@@ -58,13 +60,21 @@ int main() {
             
             drawSystem(particleSystem, GREEN);
 
-            DrawText(TextFormat("Current Pressure: %.03e Pa", currentPressure), 30, 30, 30, WHITE);
+                                                                            // Pa to atm
+            DrawText(TextFormat("Current Pressure: %.03e atm", currentPressure * 9.86923e-6), 30, 30, 30, WHITE);
             DrawText(TextFormat("Total KE: %.03e J", getTotalKE(particleSystem)), 30, 70, 30, WHITE);
             DrawText(TextFormat("Temperature: %.03f K", getTemperature(particleSystem)), 30, 110, 30, WHITE);
 
             //drawPartitionSet(particleSystem->partition);
 
             drawLegend((Vector2){ 30, SCREEN_HEIGHT - 35 }, 500, 5);
+
+            const float tempChangeRange = 30.0f;
+            if (!GuiSliderBar((Rectangle){ SCREEN_WIDTH - 200, SCREEN_HEIGHT - 50, 180, 30 },
+                "-", "+", &tempChange, -tempChangeRange, tempChangeRange
+            )) {
+                tempChange = 0.0f;
+            }
 
         EndDrawing();
         frame++;
